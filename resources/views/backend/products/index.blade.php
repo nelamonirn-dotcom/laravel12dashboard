@@ -75,6 +75,11 @@
                   </div>
                   <!--end::Card Header-->
                   <!--begin::Card Body-->
+@session('success')
+<div class="alert alert-success" role="alert">
+{{$value}}
+</div>
+@endsession
                   <div class="card-body p-0">
                     <div class="table-responsive">
                       <table class="table table-hover align-middle m-0">
@@ -84,6 +89,7 @@
                             <th>product</th>
                             <th>price</th>
                             <th>Quantity</th>
+                            <th>featured_photo</th>
                             <th class="text-end">Actions</th>
                           </tr>
                         </thead>
@@ -107,8 +113,14 @@
                             <td>
                               <span class="badge text-bg-success">{{$pro['Quantity']}}</span>
                             </td>
+                            <td>
+                              <span class="badge text-bg-success">{{$pro['featured_photo']}}</span>
+                            </td>
                             <td class="text-end">
                               <div class="btn-group btn-group-sm">
+                                     <form action="{{route('products.destroy',$pro['id']) }}" method="post">
+                                      @csrf
+                                      @method('DELETE')
                                 <button
                                   type="button"
                                   class="btn btn-outline-secondary"
@@ -116,15 +128,16 @@
                                 >
                                   <i class="bi bi-pencil" aria-hidden="true"> </i>
                                 </button>
+                          
                                 <button
-                                  type="button"
+                                  type="submit"
                                   class="btn btn-outline-danger"
-                                  data-bs-toggle="modal"
-                                  data-bs-target="#modal-delete-user"
-                                  aria-label="Delete Alexander Pierce"
                                 >
-                                  <i class="bi bi-trash" aria-hidden="true"> </i>
-                                </button>
+                                <i class="bi bi-trash" > </i>
+                                 </button>
+                                </form>
+                                  
+                               
                               </div>
                             </td>
                           </tr>

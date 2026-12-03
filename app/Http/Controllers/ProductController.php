@@ -34,20 +34,26 @@ class ProductController extends Controller
        $Product = new Product;
         $request->validate(
 ['name'=> 'required |max:50 | min:5',
-'details'=> 'required',
-'price'=> 'required ',
-'quantity'=> 'required ',
+'details'=> 'required|max:300 | min:5 ',
+'price'=> 'required| gt:5 ',
+'quantity'=> 'required| gt:5 ',
+'featured_photo'=> 'image|mimes:jpeg,png,jpg|max:2048 ',
 ]);
 
+$imageName = 'PR' . time() . '.' . $request->featured_photo->extension();
+//upload photo
+$request->file('featured_photo')->move(public_path('backend/featured_photo'),$imageName);
 
 $Product->name = $request->name;
 $Product->Description = $request->details;
 $Product->price = $request->price;
 $Product->Quantity = $request->quantity;
+$Product->featured_photo = 'backend/featured_photo/' . $imageName;
 
+// dd($Product);
 
 $Product->save();
-return view('backend.products.create');
+return redirect("/products")->with('success','new product addes successfully');
 
     }
 
@@ -80,6 +86,8 @@ return view('backend.products.create');
      */
     public function destroy(Product $product)
     {
-        //
+      // dd($product);
+      $product->delete();
+      return redirect("/products")->with('success','product delete successfully');
     }
 }

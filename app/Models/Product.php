@@ -10,7 +10,8 @@ class Product extends Model
         'name',
         'description',
         'price',
-        'quantity'
+        'quantity',
+        'featured_photo'
     ];
    // protected $table = 'myproducts';
 }
