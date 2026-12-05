@@ -90,6 +90,7 @@
                             <th>price</th>
                             <th>Quantity</th>
                             <th>featured_photo</th>
+                            <th>category</th>
                             <th class="text-end">Actions</th>
                           </tr>
                         </thead>
@@ -105,7 +106,7 @@
                                 <span class="fw-medium"> {{$pro['id']}}</span>
                               </div>
                             </td>
-
+                            
                             <td> {{$pro['name']}}</td>
                             <td>
                               <span class="badge text-bg-danger"  > {{$pro['price']}} </span>
@@ -113,8 +114,10 @@
                             <td>
                               <span class="badge text-bg-success">{{$pro['Quantity']}}</span>
                             </td>
-                            <td>
-                              <span class="badge text-bg-success">{{$pro['featured_photo']}}</span>
+                            
+                              <td> <a href="{{route('products.show' , $pro['id'])}}" ><img width="80" src="{{$pro['featured_photo']}}" alt=""></td>
+                          <td>
+                              <span class="badge text-bg-danger"  > {{$pro['category_id']}} </span>
                             </td>
                             <td class="text-end">
                               <div class="btn-group btn-group-sm">

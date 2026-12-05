@@ -1,10 +1,10 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+
 
 class ProductController extends Controller
 {
@@ -22,7 +22,9 @@ class ProductController extends Controller
      */
     public function create()
     {
-       return view('backend.products.create');
+      $cats = Category::all();
+
+    return view('backend.products.create' , compact('cats'));
     }
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
     /**
@@ -34,20 +36,28 @@ class ProductController extends Controller
        $Product = new Product;
         $request->validate(
 ['name'=> 'required |max:50 | min:5',
-'details'=> 'required|max:300 | min:5 ',
+'category' =>'required', 
+'details'=> 'required|max:1000 | min:5 ',
 'price'=> 'required| gt:5 ',
 'quantity'=> 'required| gt:5 ',
-'featured_photo'=> 'image|mimes:jpeg,png,jpg|max:2048 ',
+'featured_photo'=> 'image|mimes:jpeg,png,jpg|max:2048 '
+
 ]);
+
+if( $request->file('featured_photo') == ""){
+$imageName = 'nophoto.jpg';
+}
+else{
 
 $imageName = 'PR' . time() . '.' . $request->featured_photo->extension();
 //upload photo
 $request->file('featured_photo')->move(public_path('backend/featured_photo'),$imageName);
-
+};
 $Product->name = $request->name;
 $Product->Description = $request->details;
 $Product->price = $request->price;
 $Product->Quantity = $request->quantity;
+$Product->category_id = $request->category;
 $Product->featured_photo = 'backend/featured_photo/' . $imageName;
 
 // dd($Product);
@@ -62,7 +72,7 @@ return redirect("/products")->with('success','new product addes successfully');
      */
     public function show(Product $product)
     {
-        //
+      return view ('backend.products.show' , compact('product'));
     }
 
     /**
