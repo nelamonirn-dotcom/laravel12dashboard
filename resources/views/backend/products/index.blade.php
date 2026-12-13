@@ -103,7 +103,7 @@
                              
                               <div class="d-flex align-items-center">
                                
-                                <span class="fw-medium"> {{$pro['id']}}</span>
+                                <span class="fw-medium"> {{$pro['id']}} </span>
                               </div>
                             </td>
                             

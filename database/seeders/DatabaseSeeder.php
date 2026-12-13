@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Category;
+use App\Models\product;
 use Illuminate\Support\Facades\Hash;
 
 
@@ -32,6 +33,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
 
-        Category::factory(10)->create();
+        Category::factory(30)->create();
+       product::factory(200)->create();
     }
 }
