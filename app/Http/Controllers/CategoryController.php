@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\product;
+use Illuminate\Support\Facades\DB;
+
+
 use App\Models\Category;
 use Illuminate\Http\Request;
 
@@ -12,7 +16,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        //
+DB::table('products')->where('category_id',10)->get();
     }
 
     /**
